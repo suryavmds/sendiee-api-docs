@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sendiee API Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1c1e21;
+            background: #f5f6f7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #1c1e21;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            color: #606770;
+            font-size: 1rem;
+        }
+
+        .content {
+            padding: 2rem;
+        }
+
+        .endpoint-card {
+            background: #ffffff;
+            border: 1px solid #e4e6eb;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .endpoint-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .method {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .method.post {
+            background: #1877f2;
+            color: white;
+        }
+
+        .method.get {
+            background: #25d366;
+            color: white;
+        }
+
+        .endpoint-url {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            color: #1c1e21;
+            font-size: 0.95rem;
+            word-break: break-all;
+            flex: 1;
+        }
+
+        h2 {
+            color: #1c1e21;
+            margin-bottom: 1rem;
+            font-size: 1.75rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: #1c1e21;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: #f7f7f7;
+            color: #1c1e21;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.7;
+            border: 1px solid #e4e6eb;
+            white-space: pre;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid #e4e6eb;
+            border-radius: 8px;
+        }
+
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 600px;
+        }
+
+        .param-table th,
+        .param-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e4e6eb;
+        }
+
+        .param-table th {
+            background: #1877f2;
+            color: white;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .param-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .param-table tbody tr:hover {
+            background: #f7f8fa;
+        }
+
+        .param-name {
+            font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+            color: #1877f2;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .required {
+            color: #fa383e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            background: #ffebec;
+            border-radius: 4px;
+        }
+
+        .optional {
+            color: #25d366;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.5rem;
+            background: #e8f5e9;
+            border-radius: 4px;
+        }
+
+        .note {
+            background: #fffbf0;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            margin: 1.5rem 0;
+        }
+
+        .note-title {
+            font-weight: 600;
+            color: #1c1e21;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .note ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .note li {
+            margin-bottom: 0.5rem;
+            color: #606770;
+        }
+
+        .note code {
+            background: #f7f7f7;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #1877f2;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #606770;
+            font-size: 0.9rem;
+            border-top: 1px solid #e4e6eb;
+            background: #ffffff;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .endpoint-card {
+                padding: 1.5rem;
+            }
+
+            .endpoint-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            header {
+                padding: 2rem 1rem;
+            }
+        }
+
+        .key-string {
+            color: #0066cc;
+        }
+
+        .value-string {
+            color: #d73a49;
+        }
+
+        .value-number {
+            color: #005cc5;
+        }
+
+        .bracket {
+            color: #6f42c1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sendiee API</h1>
+            <p class="subtitle">WhatsApp Business API Documentation v2.0</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method post">POST</span>
+                    <span class="endpoint-url">https://api.sendiee.com/v2.0/whatsapp/send</span>
+                </div>
+
+                <h2>1. Send Template Message</h2>
+                <p>Send a WhatsApp template message to a recipient with optional scheduling.</p>
+
+                <h3>Headers</h3>
+                <div class="table-wrapper">
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="param-name">Authorization</td>
+                                <td>Bearer &lt;SENDIEE_API_KEY&gt;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Body Parameters</h3>
+                <div class="table-wrapper">
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">brandNumber</span><span class="required">REQUIRED</span></td>
+                                <td>String</td>
+                                <td>Business onboarded WhatsApp number</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">to</span><span class="required">REQUIRED</span></td>
+                                <td>String</td>
+                                <td>Recipient phone number with country code (without plus sign)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">defaultCountryCode</span><span class="required">REQUIRED</span></td>
+                                <td>String</td>
+                                <td>Default country code if not included in "to" value</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">templateId</span><span class="required">REQUIRED</span></td>
+                                <td>String</td>
+                                <td>WhatsApp template ID</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">bodyParameters</span><span class="optional">OPTIONAL</span></td>
+                                <td>Array</td>
+                                <td>Array of values for template body variables</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">headerParameters</span><span class="optional">OPTIONAL</span></td>
+                                <td>Array</td>
+                                <td>Array of values for template header variables</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">buttonParameters</span><span class="optional">OPTIONAL</span></td>
+                                <td>Array</td>
+                                <td>Array of values for dynamic URL CTA button</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">mediaUrl</span><span class="optional">OPTIONAL</span></td>
+                                <td>String</td>
+                                <td>URL for media header (image, document, video)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">otp</span><span class="optional">OPTIONAL</span></td>
+                                <td>String</td>
+                                <td>OTP value for authentication type templates</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">scheduledAt</span><span class="optional">OPTIONAL</span></td>
+                                <td>String</td>
+                                <td>ISO 8601 datetime to schedule message for later</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">timezone</span><span class="optional">OPTIONAL</span></td>
+                                <td>String</td>
+                                <td>Timezone for scheduled message (default: UTC)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Request Example</h3>
+                <div class="code-block">{
+  "brandNumber": "15558485523",
+  "to": "916383575515",
+  "defaultCountryCode": "91",
+  "templateId": "1284345673378009",
+  "bodyParameters": [
+    "Surya",
+    "₹500"
+  ],
+  "scheduledAt": "2025-11-17T09:15:00",
+  "timezone": "Asia/Kolkata"
+}</div>
+
+                <div class="note">
+                    <div class="note-title">Important Notes</div>
+                    <ul>
+                        <li>If your template has variables, pass corresponding values in the parameter arrays</li>
+                        <li>Match the number of array items to the number of variables in your template</li>
+                        <li>If there are no variables, you don't need to include empty arrays</li>
+                        <li>For templates with media headers, provide the media URL in the <code>mediaUrl</code> parameter</li>
+                        <li>For authentication templates, pass the OTP in the <code>otp</code> parameter</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="endpoint-url">https://api.sendiee.com/v2.0/contacts</span>
+                </div>
+
+                <h2>2. Get All Contacts</h2>
+                <p>Retrieve all contacts from the contact manager with pagination support.</p>
+
+                <h3>Headers</h3>
+                <div class="table-wrapper">
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>Key</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="param-name">Authorization</td>
+                                <td>Bearer &lt;SENDIEE_API_KEY&gt;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Query Parameters</h3>
+                <div class="table-wrapper">
+                    <table class="param-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Default</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="param-name">limit</span><span class="optional">OPTIONAL</span></td>
+                                <td>Integer</td>
+                                <td>100</td>
+                                <td>Number of contacts per page</td>
+                            </tr>
+                            <tr>
+                                <td><span class="param-name">page</span><span class="optional">OPTIONAL</span></td>
+                                <td>Integer</td>
+                                <td>1</td>
+                                <td>Page number for pagination</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Request Example</h3>
+                <div class="code-block">GET https://api.sendiee.com/v2.0/contacts?limit=100&page=1
+
+Authorization: Bearer &lt;SENDIEE_API_KEY&gt;</div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2025 Sendiee API Documentation | WhatsApp Business API v2.0</p>
+        </footer>
+    </div>
+</body>
+</html>
